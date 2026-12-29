@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#111316"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Cronómetro Slotorre</title>
+<meta name="claude:search" content="Registro de tiempos de Scalextric para tablet. Se anota la mejor vuelta por piloto, coche, pista y carril; calcula la velocidad a escala y la clasificación de mejores tiempos.">
+<style>
+:root{color-scheme:light;--bg:#f5f6f8;--card:#d3d6db;--tx:#17191d;--mu:#525964;--ln:#b0b5be;--ac:#c8102e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#111316;--card:#1b1e23;--tx:#f1f2f4;--mu:#9aa1ac;--ln:#32363e;--ac:#ff4d63}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#111316;--card:#1b1e23;--tx:#f1f2f4;--mu:#9aa1ac;--ln:#32363e;--ac:#ff4d63}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:18px system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:16px}h1{font-size:24px;margin:4px 0 14px;display:flex;align-items:center;gap:10px}.logo{width:48px;height:48px;flex:none}
+nav{display:flex;gap:6px;margin-bottom:14px}nav button{flex:1;padding:14px 4px}
+button,input,select,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:12px;min-height:50px}
+button{cursor:pointer;color:#fff;font-weight:600;border:1px solid #0c1d3a;background:radial-gradient(ellipse 75% 55% at 50% 18%,rgba(255,255,255,.15),rgba(255,255,255,0)),radial-gradient(ellipse 130% 160% at 50% 22%,#3668a8,#12294f 78%);box-shadow:inset 0 -7px 10px rgba(0,0,0,.4),inset 0 2px 3px rgba(255,255,255,.12),0 2px 4px rgba(0,0,0,.3)}
+button.on,button.pri{color:#fff;font-weight:700;border-color:#4a0713;background:radial-gradient(ellipse 75% 55% at 50% 18%,rgba(255,255,255,.12),rgba(255,255,255,0)),radial-gradient(ellipse 130% 160% at 50% 22%,#8f182e,#5a0a18 78%);box-shadow:inset 0 -7px 10px rgba(0,0,0,.4),inset 0 2px 3px rgba(255,255,255,.1),0 2px 4px rgba(0,0,0,.3)}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.4;cursor:default;transform:none}
+td button,th button{min-height:36px;padding:6px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mu)}label>*{font-size:19px;color:var(--tx);width:100%}
+.big{font-size:40px;font-weight:800;margin:14px 0;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;background:var(--card);border-radius:10px;margin-top:12px}table{width:100%;border-collapse:collapse}
+th,td{padding:10px;text-align:left;border-bottom:1px solid var(--ln);white-space:nowrap}th{font-size:13px;color:var(--mu)}
+textarea{width:100%;height:120px;font-size:13px}
+.thumb{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:var(--ln);display:block;margin-bottom:8px}.ph{display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:14px}.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px}.cbox{touch-action:none;user-select:none;position:relative;aspect-ratio:var(--ar,1.3333);width:min(100%,calc(60vh*var(--ar,1.3333)));max-width:560px;margin:0 auto 8px;background:#000;border-radius:10px;overflow:hidden}.cbox video{width:100%;height:100%;object-fit:fill;display:block}.cz{position:absolute;border:3px solid;border-radius:4px;pointer-events:none;font-weight:700;font-size:13px;color:#fff;text-shadow:0 0 3px #000;padding:1px 4px}details{margin:10px 0}summary{cursor:pointer;padding:8px 0}.meter{height:8px;background:var(--ln);border-radius:4px;max-width:560px;margin:0 auto 10px;overflow:hidden}#cmeter{height:100%;width:0;background:var(--ac)}.err{color:var(--ac)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card .two input{font-size:17px;padding:8px}.card small{display:block;color:var(--mu);font-size:13px;margin:4px 0;min-height:16px}
+.card .cw{font-size:30px;font-weight:800;margin:4px 0;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:6px;margin-top:6px}.row button{flex:1;min-height:26px;padding:2px 8px;font-size:13px;border-radius:7px}.card input[data-cf]{min-height:36px;padding:4px 10px;font-size:16px}
+@media (max-width:600px){body{font-size:16px}main{padding:10px}h1{font-size:20px}.logo{width:38px;height:38px}nav{gap:4px;flex-wrap:wrap}nav button{flex:1 0 30%;padding:12px 2px;font-size:13px;min-height:46px}.grid{grid-template-columns:1fr 1fr;gap:8px}label>*{font-size:17px}.big{font-size:32px}th,td{padding:8px 6px}}
+</style></head><body><main>
+<h1><img class="logo" alt="Slotorre" src="data:image/png;base64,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"><span>Cronómetro Slotorre</span></h1><nav></nav><section id="v"></section>
+</main>
+<input type="file" id="file" accept="image/*" hidden>
+<input type="file" id="fimp" hidden>
+<input type="file" id="fvid" accept="video/*" hidden>
+<script>
+const KEY='scx-tiempos';
+let tema='';try{tema=localStorage.getItem('scx-tema')||''}catch(e){}
+if(tema)document.documentElement.dataset.theme=tema;
+let S={pilotos:['Fernando','Gonzalo','Alejandro','Alex'],
+coches:['Ligier js-11 F1 Rojo','Ligier js-11 F1 Amarillo','Porsche 850 Blanco','Porsche 850 Rojo','Citroen Xsara','Ford Focus','MacLaren Mercedes 2004 F1 Kimi','MacLaren Mercedes 2007 F1 Alonso','Renault F1 2008 Alonso','Toyota Yaris 2023 Blanco','Toyota Yaris 2024 Negro','Ford Mustang','Saleen S7 Negro 2001','Saleen SR7 blanco 2002'],
+pistas:{},carriles:[1,2],vueltas:[1,5,10,15,20,25,30,35,40,45,50],t:[]};
+for(let i=1;i<=11;i++)S.pistas['Pista '+i]='';
+Object.assign(S.pistas,{'Pista 1':14.33,'Pista 9':22.03,'Pista 11':15.97});
+try{const g=JSON.parse(localStorage.getItem(KEY));if(g&&g.t)S=g}catch(e){}
+if(!S.carreras)S.carreras=[];if(!S.imgs)S.imgs={};
+if(!S.fechas)S.fechas={};
+let tab=0,filtro='Pista 11',ult={pista:'Pista 11',carril:1,carril2:2,vueltas:10,r1l:1,r2l:2},msg='';
+const $=q=>document.querySelector(q);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=s=>parseFloat(String(s).replace(',','.'));
+const tnum=s=>{s=String(s).trim();if(s.includes(':')){const p=s.split(':');return num(p[0])*60+num(p[1])}return num(s)};
+const fmt=s=>{const m=Math.floor(s/60),x=(s-m*60).toFixed(3);return m?m+':'+x.padStart(6,'0'):x};
+let orden=0,pendKey='',sub=0,ordF=-1,pendT='';
+const mejorP=p=>{let b=null;S.t.forEach(r=>{if(r.pista==p&&(!b||r.tiempo<b.tiempo))b=r});return b};
+const f2v=s=>(s||'').slice(0,4);
+const v2f=t=>/^\d{4}$/.test(String(t).trim())?String(t).trim():'';
+const imgHtml=k=>S.imgs[k]?`<img class="thumb" src="${S.imgs[k]}" alt="">`:'<div class="thumb ph">Sin imagen</div>';
+const imgBtns=k=>`<div class="row"><button data-pick="${esc(k)}">📷 ${S.imgs[k]?'Cambiar':'Añadir'} imagen</button>${S.imgs[k]?`<button data-rmimg="${esc(k)}">Quitar</button>`:''}</div>`;
+function subirImg(f){if(!f||!pendKey)return;const k=pendKey,r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=Math.min(1,420/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*m);c.height=Math.round(im.height*m);c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.imgs[k]=c.toDataURL('image/jpeg',.78);if(!save())delete S.imgs[k];render()};im.src=r.result};r.readAsDataURL(f)}
+// Fórmula del Excel: longitud / mejor vuelta × 115,2 (km/h a escala 1:32)
+const largo=r=>num(S.pistas[r.pista])||r.lon;
+const vel=r=>largo(r)>0&&r.tiempo>0?(largo(r)/r.tiempo*3.6*(S.escala||32)).toFixed(1):'—';
+const velM=r=>{const v=parseInt(r.vt)||parseInt(r.vueltas);return largo(r)>0&&r.tcarrera>0&&v>0?(largo(r)*v/r.tcarrera*3.6*(S.escala||32)).toFixed(1):'—'};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){alertar='No se pudo guardar en esta tablet';return false}};
+let alertar='';
+const opts=(a,s)=>a.map(x=>`<option${String(x)===String(s)?' selected':''}>${esc(x)}</option>`).join('');
+const sel=(id,t,a)=>`<label>${t}<select id="${id}">${opts(a,ult[id])}</select></label>`;
+const tabla=(h,rows)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.join('')||`<tr><td colspan="${h.length}">Todavía no hay tiempos.</td></tr>`}</table></div>`;
+const td=a=>`<tr>${a.map(x=>`<td>${x}</td>`).join('')}</tr>`;
+const LC={1:'#ffb400',2:'#3fa7ff'};
+const mkz=(x,y)=>({x,y,w:12,h:26,ref:null,cur:null,present:false,edge:-1e9,t:[]});
+const cam={on:false,stream:null,raf:0,thr:18,gap:2,err:'',cv:null,cx:null,z:{1:mkz(30,30),2:mkz(30,70)},res:{1:{best:'',race:'',done:false},2:{best:'',race:'',done:false}}};
+try{const c=JSON.parse(localStorage.getItem('scx-cam'));if(c){[1,2].forEach(l=>Object.assign(cam.z[l],c.z[l]));cam.thr=c.thr||cam.thr;cam.gap=c.gap||cam.gap}}catch(e){}
+function camSaveCfg(){try{const q=l=>{const z=cam.z[l];return {x:z.x,y:z.y,w:z.w,h:z.h}};localStorage.setItem('scx-cam',JSON.stringify({z:{1:q(1),2:q(2)},thr:cam.thr,gap:cam.gap}))}catch(e){}}
+const gp=new Map();let gs=null;
+const gNear=(px,py)=>[1,2].reduce((a,c)=>Math.hypot(cam.z[c].x-px,cam.z[c].y-py)<Math.hypot(cam.z[a].x-px,cam.z[a].y-py)?c:a);
+function gStart(){const b=document.querySelector('.cbox');if(!b){gs=null;return}const r=b.getBoundingClientRect(),P=[...gp.values()].slice(0,2);
+ if(P.length==1){const l=gNear((P[0].x-r.left)/r.width*100,(P[0].y-r.top)/r.height*100),z=cam.z[l];gs={k:'d',l,sx:P[0].x,sy:P[0].y,zx:z.x,zy:z.y}}
+ else if(P.length==2){const l=gNear(((P[0].x+P[1].x)/2-r.left)/r.width*100,((P[0].y+P[1].y)/2-r.top)/r.height*100),z=cam.z[l];gs={k:'p',l,dx:Math.max(24,Math.abs(P[0].x-P[1].x)),dy:Math.max(24,Math.abs(P[0].y-P[1].y)),w:z.w,h:z.h}}
+ else gs=null}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.cbox');if(!b)return;gp.set(e.pointerId,{x:e.clientX,y:e.clientY});try{b.setPointerCapture(e.pointerId)}catch(x){}gStart();e.preventDefault()});
+document.addEventListener('pointermove',e=>{if(!gs||!gp.has(e.pointerId))return;gp.set(e.pointerId,{x:e.clientX,y:e.clientY});const b=document.querySelector('.cbox');if(!b)return;const r=b.getBoundingClientRect(),z=cam.z[gs.l],P=[...gp.values()].slice(0,2),cl=(v,a,c)=>Math.min(c,Math.max(a,v));
+ if(gs.k=='d'&&P.length==1){z.x=cl(gs.zx+(e.clientX-gs.sx)/r.width*100,0,100);z.y=cl(gs.zy+(e.clientY-gs.sy)/r.height*100,0,100)}
+ else if(gs.k=='p'&&P.length==2){z.w=cl(gs.w*Math.max(24,Math.abs(P[0].x-P[1].x))/gs.dx,3,60);z.h=cl(gs.h*Math.max(24,Math.abs(P[0].y-P[1].y))/gs.dy,3,60)}
+ else return;
+ z.ref=null;camZones()});
+const gEnd=e=>{if(gp.delete(e.pointerId)){gStart();if(!gp.size)camSaveCfg()}};
+document.addEventListener('pointerup',gEnd);document.addEventListener('pointercancel',gEnd);
+const selO=(id,t,a)=>`<label>${t}<select id="${id}"><option value="">\u2014</option>${opts(a,ult[id])}</select></label>`;
+const quien=l=>{if(String(ult.carril)==String(l))return (ult.piloto||S.pilotos[0])+' \u00b7 '+(ult.coche||S.coches[0]);if(String(ult.carril2)==String(l)&&(ult.piloto2||ult.coche2))return (ult.piloto2||'?')+' \u00b7 '+(ult.coche2||'?');return ''};
+function camReset(){cam.paused=false;cam.anaT=0;[1,2].forEach(l=>{const z=cam.z[l];z.t=[];z.ref=null;z.present=false;z.edge=-1e9;cam.res[l]={best:'',race:'',done:false}})}
+function camStop(){cam.on=false;cam.ana=false;cam.paused=false;cancelAnimationFrame(cam.raf);if(cam.stream){cam.stream.getTracks().forEach(t=>t.stop());cam.stream=null}}
+function camZones(){[1,2].forEach(l=>{const z=cam.z[l],e=$('#cz'+l);if(e){e.style.left=(z.x-z.w/2)+'%';e.style.top=(z.y-z.h/2)+'%';e.style.width=z.w+'%';e.style.height=z.h+'%';e.style.borderColor=LC[l]}})}
+function camCalc(l){const z=cam.z[l],n=parseInt(ult.vueltas)||0,laps=[];for(let i=1;i<z.t.length;i++)laps.push((z.t[i]-z.t[i-1])/1000);const use=n>0?laps.slice(0,n):laps;cam.res[l].best=use.length?Math.min(...use).toFixed(3):'';cam.res[l].race=use.length?use.reduce((x,y)=>x+y,0).toFixed(3):'';cam.res[l].done=n>0&&laps.length>=n}
+function camUI(){[1,2].forEach(l=>{const z=cam.z[l],e=$('#cr'+l);if(!e)return;const n=Math.max(0,z.t.length-1),N=parseInt(ult.vueltas)||0,s=e.querySelector('.cl');
+ if(s)s.textContent=n?'Vuelta '+Math.min(n,N||n)+(N?' de '+N:'')+' \u00b7 \u00faltima '+fmt((z.t[z.t.length-1]-z.t[z.t.length-2])/1000)+(N&&n>=N?' \u00b7 \u2714 carrera completa':' \u00b7 tiempo de carrera parcial'):(cam.on?(z.t.length?'Midiendo\u2026':'Esperando que pase el coche\u2026'):'C\u00e1mara parada')+(N?' \u00b7 '+N+' vueltas asignadas':'');
+ if(cam.paused&&s)s.textContent='⏸ Pausa · '+s.textContent;const b=$('#cb'+l),c=$('#cc'+l);if(b)b.value=cam.res[l].best;if(c)c.value=cam.res[l].race});camBtns()}
+function camBtns(){const p=$('#campause'),r=$('#camresume');if(p)p.disabled=!cam.on||!!cam.paused;if(r)r.disabled=!cam.paused}
+function camAfter(){camZones();camUI();camSW(cam.vid&&!cam.on?(cam.anaT||0):performance.now());const v=$('#cv');if(!v)return;
+ v.onloadedmetadata=()=>{const b=$('.cbox');if(b&&v.videoHeight)b.style.setProperty('--ar',(v.videoWidth/v.videoHeight).toFixed(4));if(!cam.on&&cam.vid&&v.currentTime==0)v.currentTime=0.05};
+ if(cam.on&&cam.stream){v.srcObject=cam.stream;v.play().catch(()=>{})}else if(cam.vid){v.src=cam.vid;v.muted=true;v.load()}}
+async function anaStart(){
+ const v=$('#cv');if(!v||!cam.vid){cam.err='Primero graba o elige un v\u00eddeo.';return render()}
+ if(cam.on)camStop();
+ camEnsureCv();camReset();cam.ana=true;cam.err='';
+ if(cam.zero)[1,2].forEach(l=>{cam.z[l].t=[0];cam.z[l].edge=0});
+ const bt=$('#camana');if(bt)bt.disabled=true;
+ v.pause();v.muted=true;
+ if(v.currentTime>0)await new Promise(r=>{v.onseeked=()=>{v.onseeked=null;r()};v.currentTime=0});
+ v.playbackRate=1;
+ const nxt=cb=>v.requestVideoFrameCallback?v.requestVideoFrameCallback((n,m)=>cb(m.mediaTime*1000)):requestAnimationFrame(()=>cb(v.currentTime*1000));
+ const fin=()=>{if(!cam.ana)return;cam.ana=false;v.onended=null;v.pause();const e=$('#cana');if(e)e.textContent='An\u00e1lisis terminado.';const b2=$('#camana');if(b2)b2.disabled=false;camSW(cam.anaT||0);camUI()};
+ const step=t=>{if(!cam.ana)return;cam.anaT=t;camStep(t);camSW(t);const e=$('#cana');if(e&&v.duration)e.textContent='Analizando\u2026 '+Math.round(v.currentTime/v.duration*100)+'%';if(v.ended)return fin();nxt(step)};
+ v.onended=fin;
+ try{await v.play()}catch(e){cam.ana=false;cam.err='No se pudo reproducir el v\u00eddeo.';return render()}
+ nxt(step)
+}
+async function camStart(){
+ cam.err='';
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){cam.err='Este navegador no permite usar la c\u00e1mara desde aqu\u00ed'+(location.protocol=='file:'?' (la app est\u00e1 abierta como archivo local): abre la app desde http://localhost o desde una direcci\u00f3n https.':'.');return render()}
+ try{cam.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:640},height:{ideal:480},frameRate:{ideal:60}},audio:false})}
+ catch(e){cam.err='No se pudo abrir la c\u00e1mara ('+(e.name||'error')+'). Revisa el permiso de c\u00e1mara del navegador.'+((location.protocol=='file:'||!window.isSecureContext)?' Abierta como archivo local, el navegador bloquea la c\u00e1mara en directo: usa el bot\u00f3n Grabar o elegir v\u00eddeo y anal\u00edzalo despu\u00e9s.':'');return render()}
+ camReset();cam.on=true;
+ if(!cam.cv){cam.cv=document.createElement('canvas');cam.cv.width=96;cam.cv.height=54;cam.cx=cam.cv.getContext('2d',{willReadFrequently:true})}
+ render();cam.raf=requestAnimationFrame(camLoop)
+}
+const sw=x=>{const m=Math.floor(x/60);return m+':'+(x-m*60).toFixed(3).padStart(6,'0')};
+function camSW(now){const N=parseInt(ult.vueltas)||0;[1,2].forEach(l=>{const z=cam.z[l],e=$('#cw'+l);if(!e)return;let ms=0;if(z.t.length)ms=N>0&&z.t.length>N?z.t[N]-z.t[0]:now-z.t[0];e.textContent=sw(ms/1000)})}
+function camLoop(now){
+ if(!cam.on)return;cam.raf=requestAnimationFrame(camLoop);if(cam.paused){camSW(cam.pauseAt);return}camSW(now);camStep(now)}
+function camEnsureCv(){if(!cam.cv){cam.cv=document.createElement('canvas');cam.cv.width=96;cam.cv.height=54;cam.cx=cam.cv.getContext('2d',{willReadFrequently:true})}}
+function camStep(now){
+ camEnsureCv();const v=$('#cv');if(!v||!v.videoWidth)return;
+ cam.cx.drawImage(v,0,0,96,54);const px=cam.cx.getImageData(0,0,96,54).data;
+ [1,2].forEach(l=>{const z=cam.z[l];
+  const x0=Math.max(0,Math.round((z.x-z.w/2)*.96)),x1=Math.min(95,Math.max(x0,Math.round((z.x+z.w/2)*.96))),y0=Math.max(0,Math.round((z.y-z.h/2)*.54)),y1=Math.min(53,Math.max(y0,Math.round((z.y+z.h/2)*.54))),n=(x1-x0+1)*(y1-y0+1);
+  const cur=z.cur&&z.cur.length==n?z.cur:(z.cur=new Float32Array(n));
+  let k=0;for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const i=(y*96+x)*4;cur[k++]=.299*px[i]+.587*px[i+1]+.114*px[i+2]}
+  if(!z.ref||z.ref.length!=n)z.ref=Float32Array.from(cur);
+  let sm=0;for(k=0;k<n;k++)sm+=Math.abs(cur[k]-z.ref[k]);const pres=sm/n>cam.thr;
+  if(!pres)for(k=0;k<n;k++)z.ref[k]+=(cur[k]-z.ref[k])*.03;
+  if(pres){if(!z.present)z.ps=now;else if(now-z.ps>1500)z.ref=Float32Array.from(cur)}
+  if(pres&&!z.present&&now-z.edge>cam.gap*1000){z.edge=now;z.t.push(now);camCalc(l);camUI()}
+  z.present=pres;
+  const el=$('#cz'+l);if(el)el.style.borderColor=pres?'#2ecc71':LC[l];
+ })
+}
+function guardar(){
+ const hoy=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+ const fecha=ult.fecha||hoy,pista=ult.pista,vueltas=ult.vueltas,lon=num(S.pistas[pista])||0;
+ const cars=[{p:ult.piloto||S.pilotos[0],c:ult.coche||S.coches[0],l:ult.carril||1}];
+ if(ult.piloto2||ult.coche2){if(!ult.piloto2||!ult.coche2){msg='Falta el piloto o el coche del segundo coche.';return render()}cars.push({p:ult.piloto2,c:ult.coche2,l:ult.carril2||2})}
+ if(cars.length==2&&String(cars[0].l)==String(cars[1].l)){msg='Elige carriles distintos para los dos coches.';return render()}
+ const rs=[];
+ cars.forEach(k=>{const r=cam.res[k.l]||{},t=tnum(r.best),z=cam.z[k.l],hechas=r.done?(parseInt(vueltas)||0):Math.max(0,(z?z.t.length:1)-1);if(t>0)rs.push({fecha,piloto:k.p,coche:k.c,pista,carril:String(k.l),vueltas,lon,tiempo:t,tcarrera:tnum(r.race)||0,vt:hechas})});
+ if(!rs.length){msg='No hay tiempos todav\u00eda: m\u00eddelos en la pesta\u00f1a C\u00e1mara o escr\u00edbelos all\u00ed.';return render()}
+ S.t.push(...rs);filtro=pista;
+ msg=save()?'\u2714 Guardado: '+rs.map(r=>r.piloto+' '+r.tiempo.toFixed(3)+' s').join(' \u00b7 '):alertar;
+ camReset();render()
+}
+function restaurar(txt){
+ txt=String(txt||'').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").trim();
+ const a=txt.indexOf('{'),z=txt.lastIndexOf('}');
+ if(a<0||z<a)return 'No encuentro la copia: el texto está vacío o no empieza por {.';
+ let g;try{g=JSON.parse(txt.slice(a,z+1))}catch(e){return 'El texto está cortado o modificado ('+txt.length+' caracteres leídos). Copia todo el texto otra vez o usa el archivo de copia.'}
+ if(!Array.isArray(g.t)||!g.pistas)return 'El texto no parece una copia de esta app.';
+ const old=!g.imgs&&!g.fechas,cur=S;S=Object.assign({},cur,g);
+ if(old){S.pistas=Object.assign({},cur.pistas,g.pistas);S.coches=[...(g.coches||[]),...cur.coches.filter(c=>!(g.coches||[]).includes(c))]}
+ if(!S.carreras)S.carreras=[];if(!S.imgs)S.imgs={};if(!S.fechas)S.fechas={};save();
+ return '✔ Datos restaurados: '+S.t.length+' tiempos, '+Object.keys(S.imgs).length+' imágenes';
+}
+function render(){
+ if(tab!=5&&(cam.on||cam.ana))camStop();
+ const pk=Object.keys(S.pistas);if(S.pistas[filtro]===undefined)filtro=pk[0];if(S.pistas[ult.pista]===undefined)ult.pista=pk[0];
+ $('nav').innerHTML=['Anotar','Carrera','Mejores','Historial','Ajustes','Cámara'].map((n,i)=>`<button class="${i==tab?'on':''}" data-tab="${i}">${n}</button>`).join('');
+ const pistas=Object.keys(S.pistas);let h='';
+ if(tab==0){
+  const d=new Date(),hoy=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  h=`<div class="grid"><label>Fecha<input type="date" id="fecha" value="${ult.fecha||hoy}"></label>${sel('pista','Pista',pistas)}${sel('vueltas','Vueltas',S.vueltas)}</div>
+   <h3>Coche 1</h3><div class="grid">${sel('piloto','Piloto',S.pilotos)}${sel('coche','Coche',S.coches)}${sel('carril','Carril',S.carriles)}</div>
+   <h3>Coche 2</h3><div class="grid">${selO('piloto2','Segundo piloto',S.pilotos)}${selO('coche2','Segundo coche',S.coches)}${sel('carril2','Segundo carril',S.carriles)}</div>
+   <p>La mejor vuelta y el tiempo de carrera se miden en la pestaña Cámara.</p><button class="pri" id="guardar" style="width:100%">Guardar</button><p>${esc(msg)}</p>`;
+ }
+ if(tab==1){
+  const d=new Date(),hoy=new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  const car=k=>{const l=k==1?ult.carril:ult.carril2,r=cam.res[l]||{best:'',race:'',done:false};
+   return `<h3>Coche ${k}</h3><div class="grid">${k==1?sel('piloto','Piloto',S.pilotos):selO('piloto2','Segundo piloto',S.pilotos)}${k==1?sel('coche','Coche',S.coches):selO('coche2','Segundo coche',S.coches)}${sel(k==1?'carril':'carril2','Carril',S.carriles)}<label>Mejor vuelta (s)<input id="r${k}b" data-cr="${l}.best" inputmode="decimal" value="${esc(r.best)}"></label><label>Tiempo total de carrera${!r.done&&r.race?' (parcial)':''}<input id="r${k}t" data-cr="${l}.race" inputmode="decimal" value="${esc(r.race)}"></label></div>`};
+  h=`<p>Aqu\u00ed ves lo asignado en Anotar y los resultados medidos con la c\u00e1mara. Puedes corregir cualquier dato antes de guardar.</p><div class="grid">${sel('pista','Pista',pistas)}${sel('vueltas','Vueltas',S.vueltas)}<label>Fecha<input type="date" id="fecha" value="${ult.fecha||hoy}"></label></div>${car(1)}${car(2)}<p><button class="pri" id="gcarrera" style="width:100%">Guardar resultados en el historial</button></p><p id="cmsg">${esc(msg)}</p>`+(S.carreras.length?`<details><summary>Carreras anteriores (${S.carreras.length})</summary>`+tabla(['Fecha','Piloto','Coche','Pista','Vueltas','Tiempo','Media/vuelta',''],S.carreras.map((r,i)=>({r,i})).reverse().map(({r,i})=>td([esc(r.fecha.split('-').reverse().join('/')),esc(r.piloto),esc(r.coche||'\u2014'),esc(r.pista),esc(r.vueltas),fmt(r.tiempo),fmt(r.tiempo/r.vueltas),`<button data-delc="${i}">Borrar</button>`])))+`</details>`:'');
+ }
+ if(tab==2){
+  const best={};S.t.filter(r=>r.pista==filtro).forEach(r=>{if(!best[r.coche]||r.tiempo<best[r.coche].tiempo)best[r.coche]=r});
+  h=`<label>Pista<select id="filtro">${opts(pistas,filtro)}</select></label>`+tabla(['Pos.','Coche','Mejor tiempo','Piloto','Carril','Vel. máx.'],Object.values(best).sort((a,b)=>a.tiempo-b.tiempo).map((r,i)=>td([i+1,esc(r.coche),r.tiempo.toFixed(3),esc(r.piloto),esc(r.carril),vel(r)])));
+ }
+ if(tab==3)h=(S.t.length?'<button id="reset" style="width:100%">Resetear historial</button>':'')+tabla(['Fecha','Piloto','Coche','Pista','Carril','Long.','Vueltas',`<button data-sort>Mejor ${orden==-1?'▼':orden==1?'▲':'↕'}</button>`,'T. carrera','Vel. máx. km/h','Vel. media km/h',''],S.t.map((r,i)=>({r,i})).sort((a,b)=>orden?(a.r.tiempo-b.r.tiempo)*orden:b.i-a.i).map(({r,i})=>td([esc(r.fecha.split('-').reverse().join('/')),esc(r.piloto),esc(r.coche),esc(r.pista),esc(r.carril),esc(largo(r)||'—'),esc(r.vueltas),r.tiempo.toFixed(3),r.tcarrera?fmt(r.tcarrera):'—',vel(r),velM(r),`<button data-del="${i}">Borrar</button>`])));
+ const cochesH=`<h3>Coches</h3><div class="grid"><label>Nuevo coche<input id="nc2"></label><label>Año<input id="nf2" inputmode="numeric" maxlength="4" placeholder="AAAA"></label></div><p><button class="pri" id="addc">Añadir coche</button> <button id="azc">Ordenar A–Z</button> <button id="fc">Ordenar por fecha</button></p><div class="grid">${S.coches.map((c,i)=>`<div class="card">${imgHtml('c:'+c)}<b>${esc(c)}</b><label>Año<input inputmode="numeric" maxlength="4" placeholder="AAAA" data-cf="${i}" value="${esc(f2v(S.fechas[c]))}"></label>${imgBtns('c:'+c)}<div class="row"><button data-delcoche="${i}">Borrar coche</button></div></div>`).join('')}</div>`;
+ const pistasH=`<h3>Pistas</h3><div class="grid"><label>Nueva pista<input id="np2" placeholder="p. ej. Pista 12"></label><label>Longitud (m)<input id="nl2" inputmode="decimal"></label></div><p><button class="pri" id="addp">Añadir pista</button></p><div class="grid">${pistas.map(p=>`<div class="card">${imgHtml('p:'+p)}<b>${esc(p)}</b><div class="two"><label>Longitud (m)<input data-p="${esc(p)}" inputmode="decimal" value="${esc(S.pistas[p])}"></label><label>Mejor tiempo (s)<input readonly value="${mejorP(p)?mejorP(p).tiempo.toFixed(3):'—'}"></label></div><small>${mejorP(p)?esc(mejorP(p).piloto)+' · '+esc(mejorP(p).coche):''}</small>${imgBtns('p:'+p)}<div class="row"><button data-delpista="${esc(p)}">Borrar pista</button></div></div>`).join('')}</div>`;
+ if(tab==4)h=`<nav class="sub">${['General','Coches','Pistas'].map((n,i)=>`<button data-sub="${i}" class="${i==sub?'on':''}">${n}</button>`).join('')}</nav>`+(sub==1?cochesH:sub==2?pistasH:`<div class="grid"><label>Nuevo piloto<input id="np"></label></div><p><button id="add">Añadir</button></p>
+  <h3>Velocidad</h3><p>Vel. máx = longitud ÷ mejor vuelta × 3,6 × escala. Vel. media = longitud × vueltas ÷ tiempo de carrera × 3,6 × escala.</p><div class="grid"><label>Escala de los coches (1:N)<input id="escala" inputmode="numeric" value="${S.escala||32}"></label></div>
+  <h3>Apariencia</h3><p><button data-tema="light" class="${tema=='light'?'on':''}">☀️ Modo claro</button> <button data-tema="dark" class="${tema=='dark'?'on':''}">🌙 Modo oscuro</button></p>
+  
+  <h3>Copia de seguridad</h3><p>Esta copia incluye: ${S.t.length} tiempos, ${S.carreras.length} carreras, ${S.coches.length} coches (${S.coches.filter(c=>S.fechas[c]).length} con año), ${Object.keys(S.pistas).length} pistas y ${Object.keys(S.imgs).length} imágenes · ${Math.round(JSON.stringify(S).length/1024)} KB.</p><p>Copia todo el texto y guárdalo. Para recuperarlo, pégalo y pulsa Restaurar. Si la copia es de una versión antigua, se conservan los coches, pistas, imágenes y años nuevos que ya tengas.</p><textarea id="bk">${esc(JSON.stringify(S))}</textarea><button id="rest">Restaurar</button> <button id="expf">Guardar en archivo</button> <button id="impf">Cargar archivo</button><p>${esc(msg)}</p>`);
+ if(tab==5)h=`<p>Apunta la c\u00e1mara a un tramo recto donde se vean los dos carriles. Cada zona de color detecta el paso de un coche: zona 1 = carril 1, zona 2 = carril 2. Los pilotos, coches y vueltas se eligen en Anotar.</p><div class="cbox"><video id="cv" playsinline muted autoplay></video><div class="cz" id="cz1">1</div><div class="cz" id="cz2">2</div></div><p style="color:var(--mu);font-size:14px">Mueve cada zona arrastrándola con un dedo. Cambia su tamaño pellizcando con dos dedos: separar o juntar en horizontal cambia el ancho, y en vertical el alto.</p><p style="color:var(--mu);font-size:14px">Si la c\u00e1mara en directo no funciona, graba la carrera en v\u00eddeo apuntando a la pista y anal\u00edzala despu\u00e9s: ajusta las zonas sobre la imagen y pulsa Analizar v\u00eddeo.</p><p><button id="camrec">\ud83c\udfa5 Grabar o elegir v\u00eddeo</button> <button class="pri" id="camana">\u25b6 Analizar v\u00eddeo</button> <label style="display:inline-flex;flex-direction:row;align-items:center;gap:6px;font-size:14px"><input type="checkbox" id="camzero" style="width:auto;min-height:0" ${cam.zero?'checked':''}> Contar desde el inicio del v\u00eddeo</label></p><p id="cana" style="color:var(--mu)"></p><p><button class="pri" id="camgo">${cam.on?'Parar c\u00e1mara':'Iniciar c\u00e1mara'}</button> <button id="camstart">▶ Salida</button> <button id="campause">⏸ Pausar carrera</button> <button id="camresume">▶ Continuar carrera</button> <button id="camreset">Reiniciar carrera</button> <button class="pri" id="camsave">Guardar en historial</button></p><p class="err">${esc(cam.err)}</p><p>${esc(msg)}</p><div class="grid">${[1,2].map(l=>`<div class="card" id="cr${l}"><b>Carril ${l}${quien(l)?' \u00b7 '+esc(quien(l)):''}</b><div class="cw" id="cw${l}">0:00.000</div><small class="cl"></small><div class="two"><label>Mejor vuelta (s)<input id="cb${l}" data-cr="${l}.best" inputmode="decimal" value="${esc(cam.res[l].best)}"></label><label>Tiempo carrera (s)<input id="cc${l}" data-cr="${l}.race" inputmode="decimal" value="${esc(cam.res[l].race)}"></label></div></div>`).join('')}</div><div class="grid"><label>Umbral de detección (menor = más sensible)<input type="range" data-cp="thr" min="3" max="60" value="${cam.thr}"></label><label>Mínimo entre vueltas (s)<input type="number" inputmode="decimal" step="0.5" min="0.5" max="60" data-cp="gap" value="${cam.gap}"></label></div>`;
+ $('#v').innerHTML=h;msg='';pendT='';if(tab==0||tab==1)['fecha','piloto','coche','carril','piloto2','coche2','carril2','pista','vueltas'].forEach(id=>{const e=$('#'+id);if(e)ult[id]=e.value});if(tab==5)camAfter();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.tab){tab=+b.dataset.tab;return render()}
+ if(b.dataset.tema){tema=b.dataset.tema;document.documentElement.dataset.theme=tema;try{localStorage.setItem('scx-tema',tema)}catch(x){}return render()}
+ if(b.id=='addp'){const n=$('#np2').value.trim(),l=num($('#nl2').value);if(n&&S.pistas[n]===undefined){S.pistas[n]=l>0?l:'';save()}return render()}
+ if(b.dataset.delpista){if(b.textContent!='¿Seguro?'){b.textContent='¿Seguro?';return}if(Object.keys(S.pistas).length>1){const n=b.dataset.delpista;delete S.pistas[n];delete S.imgs['p:'+n];save()}return render()}
+ if(b.id=='fc'){ordF=-ordF;S.coches.sort((a,c)=>{const x=(S.fechas[a]||'').slice(0,4),y=(S.fechas[c]||'').slice(0,4);if(!x&&!y)return 0;if(!x)return 1;if(!y)return -1;return x<y?ordF:x>y?-ordF:0});save();return render()}
+ if(b.id=='azc'){S.coches.sort((a,c)=>a.localeCompare(c,'es'));save();return render()}
+ if(b.dataset.up||b.dataset.down){const up=b.dataset.up!==undefined,i=+(up?b.dataset.up:b.dataset.down),j=up?i-1:i+1;if(j>=0&&j<S.coches.length){[S.coches[i],S.coches[j]]=[S.coches[j],S.coches[i]];save()}return render()}
+ if(b.dataset.sub){sub=+b.dataset.sub;return render()}
+ if(b.dataset.pick){pendKey=b.dataset.pick;$('#file').click();return}
+ if(b.dataset.rmimg){delete S.imgs[b.dataset.rmimg];save();return render()}
+ if(b.id=='addc'){const x=$('#nc2').value.trim();if(x&&!S.coches.includes(x)){S.coches.push(x);S.fechas[x]=v2f($('#nf2').value);save()}return render()}
+ if(b.dataset.delcoche){if(b.textContent!='¿Seguro?'){b.textContent='¿Seguro?';return}const n=S.coches.splice(+b.dataset.delcoche,1)[0];delete S.imgs['c:'+n];delete S.fechas[n];save();return render()}
+ if(b.dataset.sort){orden=orden==-1?1:-1;return render()}
+ if(b.dataset.delc){if(b.textContent!='¿Seguro?'){b.textContent='¿Seguro?';return}S.carreras.splice(+b.dataset.delc,1);save();return render()}
+ if(b.id=='gcarrera'){return guardar()}
+ if(b.dataset.del){if(b.textContent!='¿Seguro?'){b.textContent='¿Seguro?';return}S.t.splice(+b.dataset.del,1);save();return render()}
+ if(b.id=='guardar'||b.id=='camsave'){return guardar()}
+ if(b.id=='reset'){if(b.textContent!='¿Borrar TODOS los tiempos? Pulsa otra vez'){b.textContent='¿Borrar TODOS los tiempos? Pulsa otra vez';b.className='pri';return}S.t=[];save();return render()}
+ if(b.id=='add'){[['np',S.pilotos]].forEach(([id,a])=>{const x=$('#'+id).value.trim();if(x&&!a.includes(x))a.push(x)});save();render()}
+ if(b.id=='camrec'){$('#fvid').click();return}
+ if(b.id=='camana'){anaStart();return}
+ if(b.id=='camgo'){if(cam.on){camStop();return render()}camStart();return}
+ if(b.id=='camstart'){if(!cam.on){cam.err='Primero inicia la cámara.';return render()}camReset();const t0=performance.now();[1,2].forEach(l=>{cam.z[l].t=[t0];cam.z[l].edge=t0});camUI();return}
+ if(b.id=='campause'){if(!cam.on||cam.paused)return;cam.paused=true;cam.pauseAt=performance.now();camUI();return}
+ if(b.id=='camresume'){if(!cam.paused)return;const now=performance.now(),d=now-cam.pauseAt;[1,2].forEach(l=>{const z=cam.z[l];z.t=z.t.map(x=>x+d);z.edge=now;z.ref=null;z.present=false});cam.paused=false;camUI();return}
+ if(b.id=='camreset'){camReset();camUI();return}
+ if(b.id=='rest'){msg=restaurar($('#bk').value);return render()}
+ if(b.id=='impf'){$('#fimp').click();return}
+ if(b.id=='expf'){const bl=new Blob([JSON.stringify(S)],{type:'application/json'}),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='copia-scalextric.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);return}
+});
+document.addEventListener('input',e=>{
+ if(e.target.dataset.cr){const q=e.target.dataset.cr.split('.');cam.res[q[0]][q[1]]=e.target.value;if(q[1]=='race')cam.res[q[0]].done=true;return}
+ if(e.target.dataset.cp){const q=e.target.dataset.cp.split('.');if(q.length==2){const z=cam.z[q[0]];z[q[1]]=+e.target.value;z.ref=null;camZones()}else{const v=+e.target.value;if(v>0)cam[q[0]]=v}camSaveCfg();return}
+ if(e.target.id=='nf2'||e.target.dataset.cf!==undefined){const d=e.target.value.replace(/\D/g,'').slice(0,4);e.target.value=d}
+ if(e.target.id=='lon'||e.target.id=='tiempo')$('#vel').textContent=vel({lon:num($('#lon').value),tiempo:num($('#tiempo').value)})+' km/h';
+});
+document.addEventListener('change',e=>{
+ const x=e.target;
+ if(x.id=='escala'){const v=+String(x.value).replace(',','.');if(v>0){S.escala=v;save()}else x.value=S.escala||32;return}
+ if(x.id=='camzero'){cam.zero=x.checked;return}
+ if(x.id=='fvid'){const f=x.files[0];if(f){if(cam.vid)URL.revokeObjectURL(cam.vid);cam.vid=URL.createObjectURL(f);camStop();camReset();cam.err='';render()}x.value='';return}
+ if(x.id=='file'){subirImg(x.files[0]);x.value='';return}
+ if(x.id=='fimp'){const f=x.files[0];if(f){const r=new FileReader();r.onload=()=>{msg=restaurar(r.result);render()};r.readAsText(f)}x.value='';return}
+ if(x.dataset.cf!==undefined){const t=x.value.trim(),v=t?v2f(t):'';if(t&&!v){render();return}S.fechas[S.coches[+x.dataset.cf]]=v;save();return}
+ if(['fecha','piloto','coche','carril','piloto2','coche2','carril2','pista','vueltas','rfecha','rpista','rvueltas','r1p','r1c','r1l','r2p','r2c','r2l'].includes(x.id))ult[x.id]=x.value;
+ if(tab==1&&(x.id=='carril'||x.id=='carril2'))return render();
+ if(x.id=='filtro'){filtro=x.value;render()}
+ if(x.dataset.p){S.pistas[x.dataset.p]=num(x.value)||'';save()}
+});
+render();
+</script><script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')==0){window.addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js')}catch(e){}})}</script></body></html>
