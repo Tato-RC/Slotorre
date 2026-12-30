@@ -16,6 +16,7 @@ button{cursor:pointer;color:#fff;font-weight:600;border:1px solid #0c1d3a;backgr
 button.on,button.pri{color:#fff;font-weight:700;border-color:#4a0713;background:radial-gradient(ellipse 75% 55% at 50% 18%,rgba(255,255,255,.12),rgba(255,255,255,0)),radial-gradient(ellipse 130% 160% at 50% 22%,#8f182e,#5a0a18 78%);box-shadow:inset 0 -7px 10px rgba(0,0,0,.4),inset 0 2px 3px rgba(255,255,255,.1),0 2px 4px rgba(0,0,0,.3)}
 button:active{transform:scale(.97)}
 button:disabled{opacity:.4;cursor:default;transform:none}
+#camrec,#camana,#camgo,#camstart,#campause,#camresume,#camreset,#camsave,#camsay{min-height:34px;padding:5px 11px;font-size:14px;border-radius:9px;margin:2px 1px}
 td button,th button{min-height:36px;padding:6px 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
 label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mu)}label>*{font-size:19px;color:var(--tx);width:100%}
@@ -71,9 +72,9 @@ const tabla=(h,rows)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`
 const td=a=>`<tr>${a.map(x=>`<td>${x}</td>`).join('')}</tr>`;
 const LC={1:'#ffb400',2:'#3fa7ff'};
 const mkz=(x,y)=>({x,y,w:12,h:26,ref:null,cur:null,present:false,edge:-1e9,t:[]});
-const cam={on:false,stream:null,raf:0,thr:18,gap:2,err:'',cv:null,cx:null,z:{1:mkz(30,30),2:mkz(30,70)},res:{1:{best:'',race:'',done:false},2:{best:'',race:'',done:false}}};
-try{const c=JSON.parse(localStorage.getItem('scx-cam'));if(c){[1,2].forEach(l=>Object.assign(cam.z[l],c.z[l]));cam.thr=c.thr||cam.thr;cam.gap=c.gap||cam.gap}}catch(e){}
-function camSaveCfg(){try{const q=l=>{const z=cam.z[l];return {x:z.x,y:z.y,w:z.w,h:z.h}};localStorage.setItem('scx-cam',JSON.stringify({z:{1:q(1),2:q(2)},thr:cam.thr,gap:cam.gap}))}catch(e){}}
+const cam={voz:true,on:false,stream:null,raf:0,thr:18,gap:2,err:'',cv:null,cx:null,z:{1:mkz(30,30),2:mkz(30,70)},res:{1:{best:'',race:'',done:false},2:{best:'',race:'',done:false}}};
+try{const c=JSON.parse(localStorage.getItem('scx-cam'));if(c){[1,2].forEach(l=>Object.assign(cam.z[l],c.z[l]));cam.thr=c.thr||cam.thr;cam.gap=c.gap||cam.gap;cam.voz=c.voz!==false}}catch(e){}
+function camSaveCfg(){try{const q=l=>{const z=cam.z[l];return {x:z.x,y:z.y,w:z.w,h:z.h}};localStorage.setItem('scx-cam',JSON.stringify({z:{1:q(1),2:q(2)},thr:cam.thr,gap:cam.gap,voz:cam.voz}))}catch(e){}}
 const gp=new Map();let gs=null;
 const gNear=(px,py)=>[1,2].reduce((a,c)=>Math.hypot(cam.z[c].x-px,cam.z[c].y-py)<Math.hypot(cam.z[a].x-px,cam.z[a].y-py)?c:a);
 function gStart(){const b=document.querySelector('.cbox');if(!b){gs=null;return}const r=b.getBoundingClientRect(),P=[...gp.values()].slice(0,2);
@@ -90,6 +91,9 @@ const gEnd=e=>{if(gp.delete(e.pointerId)){gStart();if(!gp.size)camSaveCfg()}};
 document.addEventListener('pointerup',gEnd);document.addEventListener('pointercancel',gEnd);
 const selO=(id,t,a)=>`<label>${t}<select id="${id}"><option value="">\u2014</option>${opts(a,ult[id])}</select></label>`;
 const quien=l=>{if(String(ult.carril)==String(l))return (ult.piloto||S.pilotos[0])+' \u00b7 '+(ult.coche||S.coches[0]);if(String(ult.carril2)==String(l)&&(ult.piloto2||ult.coche2))return (ult.piloto2||'?')+' \u00b7 '+(ult.coche2||'?');return ''};
+const pil=l=>String(ult.carril)==String(l)?(ult.piloto||S.pilotos[0]||'Carril '+l):(String(ult.carril2)==String(l)&&ult.piloto2?ult.piloto2:'Carril '+l);
+const hablar=x=>{const m=Math.floor(x/60),sg=(x-m*60).toFixed(2).replace('.',',');return (m?m+(m>1?' minutos ':' minuto '):'')+sg+' segundos'};
+function say(t,force){if(!force&&!cam.voz)return;if(!('speechSynthesis' in window))return;try{const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';const vs=(speechSynthesis.getVoices()||[]).filter(v=>v.lang&&v.lang.toLowerCase().indexOf('es')==0);if(vs.length)u.voice=vs.find(v=>v.localService)||vs[0];speechSynthesis.speak(u)}catch(e){}}
 function camReset(){cam.paused=false;cam.anaT=0;[1,2].forEach(l=>{const z=cam.z[l];z.t=[];z.ref=null;z.present=false;z.edge=-1e9;cam.res[l]={best:'',race:'',done:false}})}
 function camStop(){cam.on=false;cam.ana=false;cam.paused=false;cancelAnimationFrame(cam.raf);if(cam.stream){cam.stream.getTracks().forEach(t=>t.stop());cam.stream=null}}
 function camZones(){[1,2].forEach(l=>{const z=cam.z[l],e=$('#cz'+l);if(e){e.style.left=(z.x-z.w/2)+'%';e.style.top=(z.y-z.h/2)+'%';e.style.width=z.w+'%';e.style.height=z.h+'%';e.style.borderColor=LC[l]}})}
@@ -142,7 +146,7 @@ function camStep(now){
   let sm=0;for(k=0;k<n;k++)sm+=Math.abs(cur[k]-z.ref[k]);const pres=sm/n>cam.thr;
   if(!pres)for(k=0;k<n;k++)z.ref[k]+=(cur[k]-z.ref[k])*.03;
   if(pres){if(!z.present)z.ps=now;else if(now-z.ps>1500)z.ref=Float32Array.from(cur)}
-  if(pres&&!z.present&&now-z.edge>cam.gap*1000){z.edge=now;z.t.push(now);camCalc(l);camUI()}
+  if(pres&&!z.present&&now-z.edge>cam.gap*1000){z.edge=now;z.t.push(now);const pb=parseFloat(cam.res[l].best),nl=z.t.length-1,N=parseInt(ult.vueltas)||0,lap=nl>=1?(now-z.t[nl-1])/1000:0;camCalc(l);camUI();if(cam.on&&!cam.ana&&nl>=1&&(N==0||nl<=N)&&(!(pb>0)||lap<pb))say(pil(l)+', mejor vuelta, '+hablar(lap));if(cam.on&&!cam.ana&&N>0&&nl==N-1)say(pil(l)+', última vuelta')}
   z.present=pres;
   const el=$('#cz'+l);if(el)el.style.borderColor=pres?'#2ecc71':LC[l];
  })
@@ -201,7 +205,7 @@ function render(){
   <h3>Apariencia</h3><p><button data-tema="light" class="${tema=='light'?'on':''}">☀️ Modo claro</button> <button data-tema="dark" class="${tema=='dark'?'on':''}">🌙 Modo oscuro</button></p>
   
   <h3>Copia de seguridad</h3><p>Esta copia incluye: ${S.t.length} tiempos, ${S.carreras.length} carreras, ${S.coches.length} coches (${S.coches.filter(c=>S.fechas[c]).length} con año), ${Object.keys(S.pistas).length} pistas y ${Object.keys(S.imgs).length} imágenes · ${Math.round(JSON.stringify(S).length/1024)} KB.</p><p>Copia todo el texto y guárdalo. Para recuperarlo, pégalo y pulsa Restaurar. Si la copia es de una versión antigua, se conservan los coches, pistas, imágenes y años nuevos que ya tengas.</p><textarea id="bk">${esc(JSON.stringify(S))}</textarea><button id="rest">Restaurar</button> <button id="expf">Guardar en archivo</button> <button id="impf">Cargar archivo</button><p>${esc(msg)}</p>`);
- if(tab==5)h=`<p>Apunta la c\u00e1mara a un tramo recto donde se vean los dos carriles. Cada zona de color detecta el paso de un coche: zona 1 = carril 1, zona 2 = carril 2. Los pilotos, coches y vueltas se eligen en Anotar.</p><div class="cbox"><video id="cv" playsinline muted autoplay></video><div class="cz" id="cz1">1</div><div class="cz" id="cz2">2</div></div><p style="color:var(--mu);font-size:14px">Mueve cada zona arrastrándola con un dedo. Cambia su tamaño pellizcando con dos dedos: separar o juntar en horizontal cambia el ancho, y en vertical el alto.</p><p style="color:var(--mu);font-size:14px">Si la c\u00e1mara en directo no funciona, graba la carrera en v\u00eddeo apuntando a la pista y anal\u00edzala despu\u00e9s: ajusta las zonas sobre la imagen y pulsa Analizar v\u00eddeo.</p><p><button id="camrec">\ud83c\udfa5 Grabar o elegir v\u00eddeo</button> <button class="pri" id="camana">\u25b6 Analizar v\u00eddeo</button> <label style="display:inline-flex;flex-direction:row;align-items:center;gap:6px;font-size:14px"><input type="checkbox" id="camzero" style="width:auto;min-height:0" ${cam.zero?'checked':''}> Contar desde el inicio del v\u00eddeo</label></p><p id="cana" style="color:var(--mu)"></p><p><button class="pri" id="camgo">${cam.on?'Parar c\u00e1mara':'Iniciar c\u00e1mara'}</button> <button id="camstart">▶ Salida</button> <button id="campause">⏸ Pausar carrera</button> <button id="camresume">▶ Continuar carrera</button> <button id="camreset">Reiniciar carrera</button> <button class="pri" id="camsave">Guardar en historial</button></p><p class="err">${esc(cam.err)}</p><p>${esc(msg)}</p><div class="grid">${[1,2].map(l=>`<div class="card" id="cr${l}"><b>Carril ${l}${quien(l)?' \u00b7 '+esc(quien(l)):''}</b><div class="cw" id="cw${l}">0:00.000</div><small class="cl"></small><div class="two"><label>Mejor vuelta (s)<input id="cb${l}" data-cr="${l}.best" inputmode="decimal" value="${esc(cam.res[l].best)}"></label><label>Tiempo carrera (s)<input id="cc${l}" data-cr="${l}.race" inputmode="decimal" value="${esc(cam.res[l].race)}"></label></div></div>`).join('')}</div><div class="grid"><label>Umbral de detección (menor = más sensible)<input type="range" data-cp="thr" min="3" max="60" value="${cam.thr}"></label><label>Mínimo entre vueltas (s)<input type="number" inputmode="decimal" step="0.5" min="0.5" max="60" data-cp="gap" value="${cam.gap}"></label></div>`;
+ if(tab==5)h=`<p>Apunta la c\u00e1mara a un tramo recto donde se vean los dos carriles. Cada zona de color detecta el paso de un coche: zona 1 = carril 1, zona 2 = carril 2. Los pilotos, coches y vueltas se eligen en Anotar.</p><div class="cbox"><video id="cv" playsinline muted autoplay></video><div class="cz" id="cz1">1</div><div class="cz" id="cz2">2</div></div><p style="color:var(--mu);font-size:14px">Mueve cada zona arrastrándola con un dedo. Cambia su tamaño pellizcando con dos dedos: separar o juntar en horizontal cambia el ancho, y en vertical el alto.</p><p style="color:var(--mu);font-size:14px">Si la c\u00e1mara en directo no funciona, graba la carrera en v\u00eddeo apuntando a la pista y anal\u00edzala despu\u00e9s: ajusta las zonas sobre la imagen y pulsa Analizar v\u00eddeo.</p><p><button id="camrec">\ud83c\udfa5 Grabar o elegir v\u00eddeo</button> <button class="pri" id="camana">\u25b6 Analizar v\u00eddeo</button> <label style="display:inline-flex;flex-direction:row;align-items:center;gap:6px;font-size:14px"><input type="checkbox" id="camzero" style="width:auto;min-height:0" ${cam.zero?'checked':''}> Contar desde el inicio del v\u00eddeo</label></p><p id="cana" style="color:var(--mu)"></p><p><label style="display:inline-flex;flex-direction:row;align-items:center;gap:6px;font-size:14px"><input type="checkbox" id="camvoz" style="width:auto;min-height:0" ${cam.voz?'checked':''}> Voz: anunciar mejor vuelta y última vuelta de cada piloto</label> <button id="camsay">\ud83d\udd0a Probar voz</button></p><p><button class="pri" id="camgo">${cam.on?'Parar c\u00e1mara':'Iniciar c\u00e1mara'}</button> <button id="camstart">▶ Salida</button> <button id="campause">⏸ Pausar carrera</button> <button id="camresume">▶ Continuar carrera</button> <button id="camreset">Reiniciar carrera</button> <button class="pri" id="camsave">Guardar en historial</button></p><p class="err">${esc(cam.err)}</p><p>${esc(msg)}</p><div class="grid">${[1,2].map(l=>`<div class="card" id="cr${l}"><b>Carril ${l}${quien(l)?' \u00b7 '+esc(quien(l)):''}</b><div class="cw" id="cw${l}">0:00.000</div><small class="cl"></small><div class="two"><label>Mejor vuelta (s)<input id="cb${l}" data-cr="${l}.best" inputmode="decimal" value="${esc(cam.res[l].best)}"></label><label>Tiempo carrera (s)<input id="cc${l}" data-cr="${l}.race" inputmode="decimal" value="${esc(cam.res[l].race)}"></label></div></div>`).join('')}</div><div class="grid"><label>Umbral de detección (menor = más sensible)<input type="range" data-cp="thr" min="3" max="60" value="${cam.thr}"></label><label>Mínimo entre vueltas (s)<input type="number" inputmode="decimal" step="0.5" min="0.5" max="60" data-cp="gap" value="${cam.gap}"></label></div>`;
  $('#v').innerHTML=h;msg='';pendT='';if(tab==0||tab==1)['fecha','piloto','coche','carril','piloto2','coche2','carril2','pista','vueltas'].forEach(id=>{const e=$('#'+id);if(e)ult[id]=e.value});if(tab==5)camAfter();
 }
 document.addEventListener('click',e=>{
@@ -225,6 +229,7 @@ document.addEventListener('click',e=>{
  if(b.id=='guardar'||b.id=='camsave'){return guardar()}
  if(b.id=='reset'){if(b.textContent!='¿Borrar TODOS los tiempos? Pulsa otra vez'){b.textContent='¿Borrar TODOS los tiempos? Pulsa otra vez';b.className='pri';return}S.t=[];save();return render()}
  if(b.id=='add'){[['np',S.pilotos]].forEach(([id,a])=>{const x=$('#'+id).value.trim();if(x&&!a.includes(x))a.push(x)});save();render()}
+ if(b.id=='camsay'){say('Probando la voz. '+(ult.piloto||S.pilotos[0]||'Piloto')+', mejor vuelta, 6,25 segundos.',true);return}
  if(b.id=='camrec'){$('#fvid').click();return}
  if(b.id=='camana'){anaStart();return}
  if(b.id=='camgo'){if(cam.on){camStop();return render()}camStart();return}
@@ -245,6 +250,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
  const x=e.target;
  if(x.id=='escala'){const v=+String(x.value).replace(',','.');if(v>0){S.escala=v;save()}else x.value=S.escala||32;return}
+ if(x.id=='camvoz'){cam.voz=x.checked;camSaveCfg();return}
  if(x.id=='camzero'){cam.zero=x.checked;return}
  if(x.id=='fvid'){const f=x.files[0];if(f){if(cam.vid)URL.revokeObjectURL(cam.vid);cam.vid=URL.createObjectURL(f);camStop();camReset();cam.err='';render()}x.value='';return}
  if(x.id=='file'){subirImg(x.files[0]);x.value='';return}
