@@ -94,7 +94,7 @@ const quien=l=>{if(String(ult.carril)==String(l))return (ult.piloto||S.pilotos[0
 const pil=l=>String(ult.carril)==String(l)?(ult.piloto||S.pilotos[0]||'Carril '+l):(String(ult.carril2)==String(l)&&ult.piloto2?ult.piloto2:'Carril '+l);
 const hablar=x=>{const m=Math.floor(x/60),sg=(x-m*60).toFixed(2).replace('.',',');return (m?m+(m>1?' minutos ':' minuto '):'')+sg+' segundos'};
 function say(t,force){if(!force&&!cam.voz)return;if(!('speechSynthesis' in window))return;try{const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';const vs=(speechSynthesis.getVoices()||[]).filter(v=>v.lang&&v.lang.toLowerCase().indexOf('es')==0);if(vs.length)u.voice=vs.find(v=>v.localService)||vs[0];speechSynthesis.speak(u)}catch(e){}}
-function camReset(){cam.paused=false;cam.anaT=0;[1,2].forEach(l=>{const z=cam.z[l];z.t=[];z.ref=null;z.present=false;z.edge=-1e9;cam.res[l]={best:'',race:'',done:false}})}
+function camReset(){cam.paused=false;cam.anaT=0;cam.ini=false;[1,2].forEach(l=>{const z=cam.z[l];z.t=[];z.ref=null;z.present=false;z.edge=-1e9;cam.res[l]={best:'',race:'',done:false}})}
 function camStop(){cam.on=false;cam.ana=false;cam.paused=false;cancelAnimationFrame(cam.raf);if(cam.stream){cam.stream.getTracks().forEach(t=>t.stop());cam.stream=null}}
 function camZones(){[1,2].forEach(l=>{const z=cam.z[l],e=$('#cz'+l);if(e){e.style.left=(z.x-z.w/2)+'%';e.style.top=(z.y-z.h/2)+'%';e.style.width=z.w+'%';e.style.height=z.h+'%';e.style.borderColor=LC[l]}})}
 function camCalc(l){const z=cam.z[l],n=parseInt(ult.vueltas)||0,laps=[];for(let i=1;i<z.t.length;i++)laps.push((z.t[i]-z.t[i-1])/1000);const use=n>0?laps.slice(0,n):laps;cam.res[l].best=use.length?Math.min(...use).toFixed(3):'';cam.res[l].race=use.length?use.reduce((x,y)=>x+y,0).toFixed(3):'';cam.res[l].done=n>0&&laps.length>=n}
@@ -146,7 +146,7 @@ function camStep(now){
   let sm=0;for(k=0;k<n;k++)sm+=Math.abs(cur[k]-z.ref[k]);const pres=sm/n>cam.thr;
   if(!pres)for(k=0;k<n;k++)z.ref[k]+=(cur[k]-z.ref[k])*.03;
   if(pres){if(!z.present)z.ps=now;else if(now-z.ps>1500)z.ref=Float32Array.from(cur)}
-  if(pres&&!z.present&&now-z.edge>cam.gap*1000){z.edge=now;z.t.push(now);const pb=parseFloat(cam.res[l].best),nl=z.t.length-1,N=parseInt(ult.vueltas)||0,lap=nl>=1?(now-z.t[nl-1])/1000:0;camCalc(l);camUI();if(cam.on&&!cam.ana&&nl>=1&&(N==0||nl<=N)&&(!(pb>0)||lap<pb))say(pil(l)+', mejor vuelta, '+hablar(lap));if(cam.on&&!cam.ana&&N>0&&nl==N-1)say(pil(l)+', última vuelta')}
+  if(pres&&!z.present&&now-z.edge>cam.gap*1000){z.edge=now;z.t.push(now);if(z.t.length==1&&!cam.ini){cam.ini=true;if(cam.on&&!cam.ana)say('Inicio de carrera')}const pb=parseFloat(cam.res[l].best),nl=z.t.length-1,N=parseInt(ult.vueltas)||0,lap=nl>=1?(now-z.t[nl-1])/1000:0;camCalc(l);camUI();if(cam.on&&!cam.ana&&nl>=1&&(N==0||nl<=N)&&(!(pb>0)||lap<pb))say(pil(l)+', mejor vuelta, '+hablar(lap));if(cam.on&&!cam.ana&&N>0&&nl==N-1)say(pil(l)+', última vuelta')}
   z.present=pres;
   const el=$('#cz'+l);if(el)el.style.borderColor=pres?'#2ecc71':LC[l];
  })
@@ -233,7 +233,7 @@ document.addEventListener('click',e=>{
  if(b.id=='camrec'){$('#fvid').click();return}
  if(b.id=='camana'){anaStart();return}
  if(b.id=='camgo'){if(cam.on){camStop();return render()}camStart();return}
- if(b.id=='camstart'){if(!cam.on){cam.err='Primero inicia la cámara.';return render()}camReset();const t0=performance.now();[1,2].forEach(l=>{cam.z[l].t=[t0];cam.z[l].edge=t0});camUI();return}
+ if(b.id=='camstart'){if(!cam.on){cam.err='Primero inicia la cámara.';return render()}camReset();const t0=performance.now();[1,2].forEach(l=>{cam.z[l].t=[t0];cam.z[l].edge=t0});cam.ini=true;say('Inicio de carrera');camUI();return}
  if(b.id=='campause'){if(!cam.on||cam.paused)return;cam.paused=true;cam.pauseAt=performance.now();camUI();return}
  if(b.id=='camresume'){if(!cam.paused)return;const now=performance.now(),d=now-cam.pauseAt;[1,2].forEach(l=>{const z=cam.z[l];z.t=z.t.map(x=>x+d);z.edge=now;z.ref=null;z.present=false});cam.paused=false;camUI();return}
  if(b.id=='camreset'){camReset();camUI();return}
